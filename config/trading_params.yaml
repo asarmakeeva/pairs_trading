@@ -1,0 +1,85 @@
+# Trading Parameters
+
+strategy:
+  name: "ml_enhanced_pairs"
+
+  # Entry/Exit Thresholds
+  entry_threshold: 2.0  # Z-score for entry
+  exit_threshold: 0.5  # Z-score for exit
+  stop_loss_threshold: 3.5  # Z-score for stop loss
+
+  # Spread Parameters
+  zscore_window: 20  # Rolling window for z-score calculation
+  half_life_window: 60  # Window for half-life calculation
+  min_half_life: 1  # Minimum half-life in days
+  max_half_life: 252  # Maximum half-life in days
+
+  # Position Management
+  max_holding_period: 20  # Maximum days to hold a position
+  rebalance_frequency: 1  # Days between rebalancing
+
+  # ML Enhancement
+  ml_signal_weight: 0.5  # Weight for ML signals (0 to 1)
+  ml_confidence_threshold: 0.6  # Minimum ML confidence
+
+risk_management:
+  # Position Sizing
+  position_sizing_method: "kelly"  # kelly, fixed, volatility_target
+  max_position_size: 0.1  # Maximum 10% per position
+  max_portfolio_leverage: 1.0  # No leverage
+
+  # Risk Limits
+  max_daily_loss: 0.02  # 2% max daily loss
+  max_drawdown: 0.15  # 15% max drawdown
+  stop_loss_pct: 0.05  # 5% stop loss per trade
+
+  # Portfolio Constraints
+  max_positions: 20  # Maximum number of concurrent positions
+  max_sector_exposure: 0.3  # 30% max per sector
+  correlation_threshold: 0.8  # Max correlation between pairs
+
+features:
+  # Technical Indicators
+  technical:
+    - "rsi"
+    - "macd"
+    - "bollinger_bands"
+    - "atr"
+    - "volume_ratio"
+    - "price_momentum"
+
+  # Statistical Features
+  statistical:
+    - "zscore"
+    - "spread"
+    - "spread_volatility"
+    - "half_life"
+    - "cointegration_pvalue"
+
+  # Market Features
+  market:
+    - "market_regime"
+    - "vix"
+    - "sector_momentum"
+
+  # Lookback periods
+  rsi_period: 14
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  bollinger_period: 20
+  atr_period: 14
+  volume_ratio_period: 20
+  momentum_period: 10
+
+monitoring:
+  # Performance Tracking
+  track_daily_returns: true
+  track_positions: true
+  track_trades: true
+
+  # Alerts
+  send_alerts: false
+  alert_on_stop_loss: true
+  alert_on_max_drawdown: true
+  alert_on_large_positions: true

@@ -1,0 +1,103 @@
+# Data Sources Configuration
+
+primary_source:
+  provider: "yfinance"  # yfinance, alpaca, polygon, quandl
+  api_key: null  # Set via environment variable if needed
+  rate_limit: 5  # Requests per second
+
+backup_sources:
+  - provider: "alpaca"
+    api_key_env: "ALPACA_API_KEY"
+    api_secret_env: "ALPACA_SECRET_KEY"
+    base_url: "https://data.alpaca.markets"
+
+  - provider: "polygon"
+    api_key_env: "POLYGON_API_KEY"
+    base_url: "https://api.polygon.io"
+
+market_data:
+  # OHLCV Data
+  ohlcv:
+    frequency: "1d"  # 1d, 1h, 5m
+    adjust_prices: true
+    include_dividends: true
+    include_splits: true
+
+  # Fundamental Data
+  fundamentals:
+    enabled: false
+    metrics:
+      - "market_cap"
+      - "pe_ratio"
+      - "beta"
+
+  # Alternative Data
+  alternative:
+    sentiment:
+      enabled: false
+      provider: "newsapi"
+      api_key_env: "NEWSAPI_KEY"
+
+    social:
+      enabled: false
+      provider: "twitter"
+      api_key_env: "TWITTER_API_KEY"
+
+# Index Data
+indices:
+  - symbol: "^GSPC"  # S&P 500
+    name: "SP500"
+  - symbol: "^IXIC"  # NASDAQ
+    name: "NASDAQ"
+  - symbol: "^VIX"  # Volatility Index
+    name: "VIX"
+
+# Sector Mappings
+sectors:
+  use_gics: true  # Use GICS sector classification
+  custom_mapping: null
+
+# Universe Definition
+universe:
+  sp500:
+    source: "wikipedia"
+    url: "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
+    table_index: 0
+
+  nasdaq100:
+    source: "wikipedia"
+    url: "https://en.wikipedia.org/wiki/Nasdaq-100"
+    table_index: 4
+
+  custom:
+    # Add custom stock lists here
+    tech_stocks:
+      - "AAPL"
+      - "MSFT"
+      - "GOOGL"
+      - "AMZN"
+      - "META"
+      - "NVDA"
+      - "TSLA"
+
+    finance_stocks:
+      - "JPM"
+      - "BAC"
+      - "WFC"
+      - "GS"
+      - "MS"
+
+# Data Quality
+quality_checks:
+  min_data_points: 252  # Minimum required data points
+  max_missing_pct: 0.05  # Maximum 5% missing data
+  check_for_splits: true
+  check_for_dividends: true
+  outlier_detection: true
+  outlier_threshold: 5.0  # Standard deviations
+
+# Caching
+cache:
+  enabled: true
+  cache_dir: "data/cache"
+  cache_expiry: 86400  # 24 hours in seconds
